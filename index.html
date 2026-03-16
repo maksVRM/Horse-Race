@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+    <div id="container">
+        <div id="contKNOP">
+            <button id="start">START</button>
+            <button onclick="location.reload()">RESET</button>
+        </div>
+        <div id="paarden">
+            <div id="rij1"><img id="paard1" src="foto/horse 1 standing.png" alt=""></div>
+            <div id="rij2"><img id="paard2" src="foto/horse 2 standing.png" alt=""></div>
+            <div id="rij3"><img id="paard3" src="foto/horse 3 standing.png" alt=""></div>
+            <div id="rij4"><img id="paard4" src="foto/horse 4 standing.png" alt=""></div>
+            <div id="rij5"><img id="paard5" src="foto/horse 5 standing.png" alt=""></div>
+            <div id="start_lijn"></div>
+            <div id="finish"><img src="foto/finishline.jpg"
+                    style="height: 735px; position: absolute;margin-left: 1400px; z-index: -1;" alt=""></div>
+        </div>
+    </div>
+
+    <script>
+
+        // variabelen van snelheid van paarden
+        var startSound = new Audio("start-sound.mp3"); //geluid van start
+        var speed1 = randomSpeed(3000, 8000);
+        var speed2 = randomSpeed(3000, 8000);
+        var speed3 = randomSpeed(3000, 8000);
+        var speed4 = randomSpeed(3000, 8000);
+        var speed5 = randomSpeed(3000, 8000);
+
+        function Sound() {
+            startSound.currentTime = 0;
+            startSound.play();
+        }
+
+
+        // dat bepaalt min snelheid
+        var winsnelheid = (Math.min(speed1, speed2, speed3, speed4, speed5));
+
+        // dit genereert random getal van paard snelheid
+        function randomSpeed(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+
+        //start
+        $("#start").on("click", function () {
+            $("#paard1").attr('src', 'foto/horse 1 running.gif');
+            $("#paard1").animate({
+                left: '90%'
+            }, speed1, function () {
+                $("#paard1").attr('src', 'foto/horse 1 standing.png');
+            });
+        });
+        $("#start").on("click", function () {
+            $("#paard2").attr('src', 'foto/horse 2 running.gif');
+            $("#paard2").animate({
+                left: '90%'
+            }, speed2, function () {
+                $("#paard2").attr('src', 'foto/horse 2 standing.png');
+            });
+        });
+        $("#start").on("click", function () {
+            $("#paard3").attr('src', 'foto/horse 3 running.gif');
+            $("#paard3").animate({
+                left: '90%'
+            }, speed3, function () {
+                $("#paard3").attr('src', 'foto/horse 3 standing.png');
+            });
+        });
+        $("#start").on("click", function () {
+            $("#paard4").attr('src', 'foto/horse 4 running.gif');
+            $("#paard4").animate({
+                left: '90%'
+            }, speed4, function () {
+                $("#paard4").attr('src', 'foto/horse 4 standing.png');
+            });
+        });
+        $("#start").on("click", function () {
+            $("#paard5").attr('src', 'foto/running horse 5.gif');
+            $("#paard5").animate({
+                left: '90%'
+            }, speed5, function () {
+                $("#paard5").attr('src', 'foto/horse 5 standing.png');
+            });
+        });
+
+    </script>
+</body>
+
+</html>
